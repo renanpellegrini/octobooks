@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@fontsource-variable/literata";
+@import "@fontsource-variable/onest";
+
+/*
+  Octobooks — tokens.
+  Polvo → tinta. Fundo de água rasa, texto em azul-abismo, ação em turquesa
+  (a cor do polvo) e a tinta sépia reservada ao que a pessoa escreve: diário e
+  citações.
+*/
+:root {
+  --bg: #e6f0ec;          /* água rasa */
+  --surface: #f8fbf9;     /* areia molhada */
+  --surface-2: #eef5f2;
+  --ink: #0f2536;         /* abismo */
+  --muted: #566b79;       /* névoa */
+  --line: #c5dad3;        /* maré */
+  --accent: #17867d;      /* turquesa (texto/ícones: contraste AA) */
+  --accent-fill: #1e9e94; /* turquesa (preenchimentos) */
+  --accent-soft: #cfe9e4;
+  --sepia: #6b4a33;       /* tinta de polvo */
+  --spine: #e58a3a;       /* lombada (só destaques) */
+  --plank: #b9d2ca;
+  --plank-shadow: rgba(15, 37, 54, 0.16);
+  --danger: #b4412f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1e2b;
+    --surface: #132c3d;
+    --surface-2: #183649;
+    --ink: #e4eeea;
+    --muted: #93aab6;
+    --line: #24445a;
+    --accent: #5fd0c5;
+    --accent-fill: #1e9e94;
+    --accent-soft: #163f48;
+    --sepia: #dcb38d;
+    --spine: #f0a15c;
+    --plank: #23465a;
+    --plank-shadow: rgba(0, 0, 0, 0.45);
+    --danger: #f08a78;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-soft: var(--accent-soft);
+  --color-sepia: var(--sepia);
+  --color-spine: var(--spine);
+  --color-danger: var(--danger);
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
+}
+
+html, body { background: var(--bg); color: var(--ink); }
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Foco visível em tudo que é interativo. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* A tábua da estante: as capas ficam "em pé" sobre ela. */
+.plank {
+  position: relative;
+  padding-bottom: 14px;
+}
+.plank::after {
+  content: "";
+  position: absolute;
+  left: -12px; right: -12px; bottom: 0;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, var(--plank) 0 5px, color-mix(in srgb, var(--plank) 70%, var(--ink)) 5px 100%);
+  box-shadow: 0 8px 14px -6px var(--plank-shadow);
+}
+
+.cover-shadow { box-shadow: 0 1px 1px rgba(15, 37, 54, .12), 4px 6px 14px -6px var(--plank-shadow); }
+
+/* Texto escrito à mão pela pessoa (diário, citações): serifa em tinta sépia. */
+.ink { font-family: var(--font-serif); color: var(--sepia); }
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+
+@keyframes sheet-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-in { animation: sheet-in .22s ease-out; }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.toast-in { animation: toast-in .18s ease-out; }

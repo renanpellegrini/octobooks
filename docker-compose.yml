@@ -1,0 +1,10 @@
+services:
+  octobooks:
+    build: .
+    container_name: octobooks
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./data:/pb/pb_data
+    env_file: .env

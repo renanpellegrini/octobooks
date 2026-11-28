@@ -1,0 +1,10 @@
+data/
+node_modules/
+server/pb_data/
+server/pocketbase
+server/pb_public/
+.env
+*.tsv.gz
+!tools/fixtures/*.gz
+data-teste/
+backups/

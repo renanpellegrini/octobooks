@@ -1,0 +1,12 @@
+# Ambiente de TESTE: mesma imagem, cópia dos dados, porta 8091.
+# Uso: ./scripts/teste.sh
+services:
+  octobooks-teste:
+    build: .
+    container_name: octobooks-teste
+    restart: "no"
+    ports:
+      - "8091:8090"
+    volumes:
+      - ./data-teste:/pb/pb_data
+    env_file: .env
